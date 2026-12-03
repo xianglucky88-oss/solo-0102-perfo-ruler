@@ -1,0 +1,52 @@
+{
+  "language": "JavaScript",
+  "project_shape": "frontend",
+  "source_extensions": [
+    ".js"
+  ],
+  "runtime": "Node.js 22",
+  "build_command": "npm run build",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "source",
+      "command": "npm run check -- source"
+    },
+    {
+      "workflow_id": "geometry",
+      "command": "npm run check -- geometry"
+    },
+    {
+      "workflow_id": "scale",
+      "command": "npm run check -- scale"
+    },
+    {
+      "workflow_id": "coverage",
+      "command": "npm run check -- coverage"
+    },
+    {
+      "workflow_id": "contrast",
+      "command": "npm run check -- contrast"
+    },
+    {
+      "workflow_id": "centers",
+      "command": "npm run check -- centers"
+    },
+    {
+      "workflow_id": "pitch",
+      "command": "npm run check -- pitch"
+    },
+    {
+      "workflow_id": "missing",
+      "command": "npm run check -- missing"
+    },
+    {
+      "workflow_id": "uncertain",
+      "command": "npm run check -- uncertain"
+    },
+    {
+      "workflow_id": "export",
+      "command": "npm run check -- export"
+    }
+  ]
+}

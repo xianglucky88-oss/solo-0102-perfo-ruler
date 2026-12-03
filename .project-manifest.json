@@ -1,0 +1,455 @@
+{
+  "name": "齿缘标尺",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "contrast",
+      "paths": [
+        "domain/contrast.js"
+      ],
+      "responsibility": "提供 contrast 的领域规则或数据。",
+      "consumers": [
+        "domain/measure-edge.js"
+      ]
+    },
+    {
+      "id": "corners",
+      "paths": [
+        "domain/corners.js"
+      ],
+      "responsibility": "提供 corners 的领域规则或数据。",
+      "consumers": [
+        "domain/engine.js"
+      ]
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "domain/demo.js"
+      ],
+      "responsibility": "提供 demo 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "edges",
+      "paths": [
+        "domain/edges.js"
+      ],
+      "responsibility": "提供 labels、edges、locate 的领域规则或数据。",
+      "consumers": [
+        "ui/overlay.js",
+        "domain/strip.js",
+        "domain/engine.js"
+      ]
+    },
+    {
+      "id": "engine",
+      "paths": [
+        "domain/engine.js"
+      ],
+      "responsibility": "提供 analyze 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "gaps",
+      "paths": [
+        "domain/gaps.js"
+      ],
+      "responsibility": "提供 gaps、grade 的领域规则或数据。",
+      "consumers": [
+        "domain/pitch.js",
+        "domain/measure-edge.js"
+      ]
+    },
+    {
+      "id": "holes",
+      "paths": [
+        "domain/holes.js"
+      ],
+      "responsibility": "提供 findHoles 的领域规则或数据。",
+      "consumers": [
+        "domain/measure-edge.js"
+      ]
+    },
+    {
+      "id": "interpolate",
+      "paths": [
+        "domain/interpolate.js"
+      ],
+      "responsibility": "提供 sample 的领域规则或数据。",
+      "consumers": [
+        "domain/strip.js"
+      ]
+    },
+    {
+      "id": "measure-edge",
+      "paths": [
+        "domain/measure-edge.js"
+      ],
+      "responsibility": "提供 measure 的领域规则或数据。",
+      "consumers": [
+        "domain/engine.js"
+      ]
+    },
+    {
+      "id": "options",
+      "paths": [
+        "domain/options.js"
+      ],
+      "responsibility": "提供 options 的领域规则或数据。",
+      "consumers": [
+        "domain/engine.js"
+      ]
+    },
+    {
+      "id": "percentile",
+      "paths": [
+        "domain/percentile.js"
+      ],
+      "responsibility": "提供 percentile 的领域规则或数据。",
+      "consumers": [
+        "domain/pitch.js",
+        "domain/contrast.js"
+      ]
+    },
+    {
+      "id": "pitch",
+      "paths": [
+        "domain/pitch.js"
+      ],
+      "responsibility": "提供 estimate 的领域规则或数据。",
+      "consumers": [
+        "domain/measure-edge.js"
+      ]
+    },
+    {
+      "id": "point",
+      "paths": [
+        "domain/point.js"
+      ],
+      "responsibility": "提供 point、length 的领域规则或数据。",
+      "consumers": [
+        "domain/edges.js",
+        "domain/scale.js",
+        "domain/corners.js"
+      ]
+    },
+    {
+      "id": "report",
+      "paths": [
+        "domain/report.js"
+      ],
+      "responsibility": "提供 report 的领域规则或数据。",
+      "consumers": [
+        "ui/product.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "scale",
+      "paths": [
+        "domain/scale.js"
+      ],
+      "responsibility": "提供 calibration 的领域规则或数据。",
+      "consumers": [
+        "domain/engine.js"
+      ]
+    },
+    {
+      "id": "scan",
+      "paths": [
+        "domain/scan.js"
+      ],
+      "responsibility": "提供 scan 的领域规则或数据。",
+      "consumers": [
+        "domain/engine.js"
+      ]
+    },
+    {
+      "id": "strip",
+      "paths": [
+        "domain/strip.js"
+      ],
+      "responsibility": "提供 profile 的领域规则或数据。",
+      "consumers": [
+        "domain/measure-edge.js"
+      ]
+    },
+    {
+      "id": "threshold",
+      "paths": [
+        "domain/threshold.js"
+      ],
+      "responsibility": "提供 threshold 的领域规则或数据。",
+      "consumers": [
+        "domain/measure-edge.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "source",
+      "name": "扫描源校验",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "engine",
+        "scan",
+        "options"
+      ],
+      "steps": [
+        "使用示例输入进入 engine 的处理流程",
+        "由 scan、options 生成或检查业务结果"
+      ],
+      "success": "灰度长度与图像尺寸不匹配时拒绝载入。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- source"
+    },
+    {
+      "id": "geometry",
+      "name": "四边定位",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "engine",
+        "corners",
+        "edges",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 engine 的处理流程",
+        "由 corners、edges、measure-edge 生成或检查业务结果"
+      ],
+      "success": "样例生成四条边，自交选点被拒绝。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- geometry"
+    },
+    {
+      "id": "scale",
+      "name": "尺标换算",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "engine",
+        "scale",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 engine 的处理流程",
+        "由 scale、measure-edge 生成或检查业务结果"
+      ],
+      "success": "样例为每毫米 5 像素，尺标标注长度翻倍使每 20 mm 孔数减半。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- scale"
+    },
+    {
+      "id": "coverage",
+      "name": "条带有效覆盖",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "strip",
+        "contrast",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 strip 的处理流程",
+        "由 contrast、measure-edge 生成或检查业务结果"
+      ],
+      "success": "完整样例覆盖率为 1，移出扫描边界会降低有效覆盖。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- coverage"
+    },
+    {
+      "id": "contrast",
+      "name": "弱证据处理",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "strip",
+        "contrast",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 strip 的处理流程",
+        "由 contrast、measure-edge 生成或检查业务结果"
+      ],
+      "success": "整幅等灰输入返回对比度或覆盖不足。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- contrast"
+    },
+    {
+      "id": "centers",
+      "name": "孔中心提取",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "strip",
+        "threshold",
+        "holes",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 strip 的处理流程",
+        "由 threshold、holes、measure-edge 生成或检查业务结果"
+      ],
+      "success": "上边至少识别十个孔，第一个中心接近 7 像素。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- centers"
+    },
+    {
+      "id": "pitch",
+      "name": "孔距估算",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "holes",
+        "gaps",
+        "pitch",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 holes 的处理流程",
+        "由 gaps、pitch、measure-edge 生成或检查业务结果"
+      ],
+      "success": "四边的节距都接近 8 像素。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- pitch"
+    },
+    {
+      "id": "missing",
+      "name": "缺齿诊断",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "holes",
+        "gaps",
+        "pitch",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 holes 的处理流程",
+        "由 gaps、pitch、measure-edge 生成或检查业务结果"
+      ],
+      "success": "底边存在一个跨两齿且与节距吻合的间隔。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- missing"
+    },
+    {
+      "id": "uncertain",
+      "name": "未证实节距",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "pitch",
+        "options",
+        "measure-edge"
+      ],
+      "steps": [
+        "使用示例输入进入 pitch 的处理流程",
+        "由 options、measure-edge 生成或检查业务结果"
+      ],
+      "success": "不适用的节距范围无法给出有效齿距。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- uncertain"
+    },
+    {
+      "id": "export",
+      "name": "量测记录交付",
+      "entry": "ui/product.js 与 tools/workflow.js",
+      "module_ids": [
+        "engine",
+        "measure-edge",
+        "report"
+      ],
+      "steps": [
+        "使用示例输入进入 engine 的处理流程",
+        "由 measure-edge、report 生成或检查业务结果"
+      ],
+      "success": "报告使用每 20 毫米孔数，上边约为 12.5。",
+      "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
+      "verification": "npm run check -- export"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "source",
+        "name": "扫描源校验",
+        "workflow_ids": [
+          "source"
+        ],
+        "description": "灰度长度与图像尺寸不匹配时拒绝载入。"
+      },
+      {
+        "id": "geometry",
+        "name": "四边定位",
+        "workflow_ids": [
+          "geometry"
+        ],
+        "description": "样例生成四条边，自交选点被拒绝。"
+      },
+      {
+        "id": "scale",
+        "name": "尺标换算",
+        "workflow_ids": [
+          "scale"
+        ],
+        "description": "样例为每毫米 5 像素，尺标标注长度翻倍使每 20 mm 孔数减半。"
+      },
+      {
+        "id": "coverage",
+        "name": "条带有效覆盖",
+        "workflow_ids": [
+          "coverage"
+        ],
+        "description": "完整样例覆盖率为 1，移出扫描边界会降低有效覆盖。"
+      },
+      {
+        "id": "contrast",
+        "name": "弱证据处理",
+        "workflow_ids": [
+          "contrast"
+        ],
+        "description": "整幅等灰输入返回对比度或覆盖不足。"
+      },
+      {
+        "id": "centers",
+        "name": "孔中心提取",
+        "workflow_ids": [
+          "centers"
+        ],
+        "description": "上边至少识别十个孔，第一个中心接近 7 像素。"
+      },
+      {
+        "id": "pitch",
+        "name": "孔距估算",
+        "workflow_ids": [
+          "pitch"
+        ],
+        "description": "四边的节距都接近 8 像素。"
+      },
+      {
+        "id": "missing",
+        "name": "缺齿诊断",
+        "workflow_ids": [
+          "missing"
+        ],
+        "description": "底边存在一个跨两齿且与节距吻合的间隔。"
+      },
+      {
+        "id": "uncertain",
+        "name": "未证实节距",
+        "workflow_ids": [
+          "uncertain"
+        ],
+        "description": "不适用的节距范围无法给出有效齿距。"
+      },
+      {
+        "id": "export",
+        "name": "量测记录交付",
+        "workflow_ids": [
+          "export"
+        ],
+        "description": "报告使用每 20 毫米孔数，上边约为 12.5。"
+      }
+    ]
+  }
+}
