@@ -14,13 +14,6 @@ npm start
 
 打开 `http://127.0.0.1:8080`。端口冲突时可以执行 `PORT=8081 npm start`。如需从其他机器访问，请按部署环境设置 `HOST`。
 
-```sh
-docker build -t perfo-ruler .
-docker run --rm -p 127.0.0.1:8080:8080 perfo-ruler
-```
-
-Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库拉取它。
-
 ## 使用
 
 查看四边测量、孔中心与缺齿间隔，下载含四条边和 `holes/20mm` 读数的量测 JSON。「JSON 素材」中可编辑示例数据，也可上传同结构 JSON 后应用。
