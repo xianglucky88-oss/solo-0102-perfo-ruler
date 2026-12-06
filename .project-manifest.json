@@ -108,6 +108,17 @@
       ]
     },
     {
+      "id": "compare-proof",
+      "paths": [
+        "domain/compare-proof.js"
+      ],
+      "responsibility": "提供两张同版票齿序比较、反摆与连续滑移枚举、最优配对保留及齿差/孔距证据判定。",
+      "consumers": [
+        "tools/compare-proof-check.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
       "id": "percentile",
       "paths": [
         "domain/percentile.js"
@@ -366,6 +377,22 @@
       "success": "报告使用每 20 毫米孔数，上边约为 12.5。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- export"
+    },
+    {
+      "id": "compare",
+      "name": "两票齿序比较",
+      "entry": "tools/workflow.js 与 tools/compare-proof-check.js",
+      "module_ids": [
+        "compare-proof"
+      ],
+      "steps": [
+        "输入甲、乙两票校准孔位、24 mm 校样长度、滑移闭区间和逐孔容差",
+        "枚举正摆/反摆、所有顺序一对一配对及连续滑移最优值",
+        "保留全部全局最优解，并判定共有对应、未定对应、齿差与可报孔距"
+      ],
+      "success": "基础例反摆最优滑移为 ±1/3；居中孔例滑移唯一为 0；[0,1/4] 限定签端点 1/4。",
+      "failure": "任一最优摆向、滑移、配对或证据结论与题设验收例不一致时断言失败。",
+      "verification": "npm run check -- compare"
     }
   ],
   "complexity": {
@@ -449,6 +476,14 @@
           "export"
         ],
         "description": "报告使用每 20 毫米孔数，上边约为 12.5。"
+      },
+      {
+        "id": "compare",
+        "name": "两票齿序比较",
+        "workflow_ids": [
+          "compare"
+        ],
+        "description": "枚举两票孔序的摆向、滑移和一对一配对，保留全部最优解并判定齿差与孔距证据。"
       }
     ]
   }
