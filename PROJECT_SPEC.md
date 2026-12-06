@@ -30,5 +30,6 @@
 | 缺齿诊断 | `npm run check -- missing` | 底边存在一个跨两齿且与节距吻合的间隔。 |
 | 未证实节距 | `npm run check -- uncertain` | 不适用的节距范围无法给出有效齿距。 |
 | 量测记录交付 | `npm run check -- export` | 报告使用每 20 毫米孔数，上边约为 12.5。 |
+| 缺孔成因复核 | `npm run check -- cause`（或 `npm run review`） | 8 张规程票证 + 示例底边交叉复核共 85 项断言通过：留光/遮挡闭孔/后裁残孔/整孔裁除四因判定、歧义双完整裁线、单步冲突与累计额度不足区分、读数恢复、旋转复扫定位一致；产物为 `REVIEW_REPORT.md` 与 `review-output.json`。 |
 
 `npm run check` 会执行表中所有检查。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。
