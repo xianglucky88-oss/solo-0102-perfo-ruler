@@ -366,6 +366,23 @@
       "success": "报告使用每 20 毫米孔数，上边约为 12.5。",
       "failure": "运行该样例命令时，上述结果无法成立并触发断言失败。",
       "verification": "npm run check -- export"
+    },
+    {
+      "workflow_id": "sheet",
+      "name": "整版联票共缝全局归属",
+      "command": "npm run check -- sheet",
+      "entry": "tools/sheet-check.js 与 tools/sheet-run.js",
+      "domain_modules": ["domain/sheet/fixture.js", "domain/sheet/geom.js", "domain/sheet/lines.js", "domain/sheet/components.js", "domain/sheet/optimizer.js", "domain/sheet/matching.js", "domain/sheet/readings.js", "domain/sheet/report-sheet.js", "domain/sheet/overlay-sheet.js"],
+      "steps": [
+        "生成 3×2 整版与旋转 26° 三枚联票重叠的同一透射图（含共缝、交会平局、偏移择优、干净漏孔、胶带不可读、深度反例）",
+        "有序四角、尺标、条带与两侧试探深度、亮度门限、不可读区登记",
+        "反向重合边聚类共缝冲齿线，四连通亮片双侧贯穿候选",
+        "有限节距/起齿备选/容差下全局字典序优化与全最优解公共归属判定",
+        "核对各枚与整版孔数、确认漏孔、待核开口、歧义两组证据、20mm 齿数"
+      ],
+      "success": "sheet-check 全部断言通过，output/sheet-report.md 与叠层图生成。",
+      "failure": "任一规则断言或求解器单元场景失败即退出非零。",
+      "verification": "npm run check -- sheet"
     }
   ],
   "complexity": {

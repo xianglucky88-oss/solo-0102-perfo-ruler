@@ -1,0 +1,316 @@
+{
+  "scale": {
+    "pixels": 400,
+    "mm": 80,
+    "pixelsPerMm": 5
+  },
+  "gate": 142,
+  "options": {
+    "bandHalf": 5,
+    "probeDepth": 2
+  },
+  "optimum": {
+    "count": 629,
+    "ss": 73.040658,
+    "solutionCount": 4,
+    "capped": false,
+    "enumerated": 4,
+    "relevantCrossCount": 5
+  },
+  "counts": {
+    "sheet": 408,
+    "strip": 221,
+    "total": 629,
+    "sheetValues": [
+      408,
+      408,
+      408,
+      408
+    ],
+    "stripValues": [
+      221,
+      221,
+      221,
+      221
+    ]
+  },
+  "stamps": [
+    {
+      "faceId": "S00",
+      "role": "sheet",
+      "total": 97,
+      "totalByOptima": [
+        97,
+        97,
+        97,
+        97
+      ]
+    },
+    {
+      "faceId": "S01",
+      "role": "sheet",
+      "total": 103,
+      "totalByOptima": [
+        103,
+        103,
+        103,
+        103
+      ]
+    },
+    {
+      "faceId": "S02",
+      "role": "sheet",
+      "total": 106,
+      "totalByOptima": [
+        106,
+        106,
+        106,
+        106
+      ]
+    },
+    {
+      "faceId": "S10",
+      "role": "sheet",
+      "total": 90,
+      "totalByOptima": [
+        90,
+        90,
+        90,
+        90
+      ]
+    },
+    {
+      "faceId": "S11",
+      "role": "sheet",
+      "total": 84,
+      "totalByOptima": [
+        84,
+        84,
+        84,
+        84
+      ]
+    },
+    {
+      "faceId": "S12",
+      "role": "sheet",
+      "total": 92,
+      "totalByOptima": [
+        92,
+        92,
+        92,
+        92
+      ]
+    },
+    {
+      "faceId": "T0",
+      "role": "strip",
+      "total": 87,
+      "totalByOptima": [
+        87,
+        87,
+        87,
+        87
+      ]
+    },
+    {
+      "faceId": "T1",
+      "role": "strip",
+      "total": 87,
+      "totalByOptima": [
+        87,
+        87,
+        87,
+        87
+      ]
+    },
+    {
+      "faceId": "T2",
+      "role": "strip",
+      "total": 86,
+      "totalByOptima": [
+        86,
+        86,
+        86,
+        86
+      ]
+    }
+  ],
+  "gauges": [
+    {
+      "lineId": "L01",
+      "pitch": 8,
+      "gauge": 12.5,
+      "confirmedHoles": 73
+    },
+    {
+      "lineId": "L02",
+      "pitch": 8,
+      "gauge": 12.5,
+      "confirmedHoles": 76
+    },
+    {
+      "lineId": "L03",
+      "pitch": 8,
+      "gauge": 12.5,
+      "confirmedHoles": 83
+    },
+    {
+      "lineId": "L04",
+      "pitch": 8,
+      "gauge": 12.5,
+      "confirmedHoles": 48
+    },
+    {
+      "lineId": "L05",
+      "pitch": 8,
+      "gauge": 12.5,
+      "confirmedHoles": 36
+    },
+    {
+      "lineId": "L06",
+      "pitch": 8,
+      "gauge": 12.5,
+      "confirmedHoles": 43
+    },
+    {
+      "lineId": "L07",
+      "pitch": 8,
+      "gauge": 12.5,
+      "confirmedHoles": 47
+    },
+    {
+      "lineId": "L08",
+      "pitch": 7.61,
+      "gauge": 13.14,
+      "confirmedHoles": 19
+    },
+    {
+      "lineId": "L09",
+      "pitch": 7.61,
+      "gauge": 13.14,
+      "confirmedHoles": 19
+    },
+    {
+      "lineId": "L10",
+      "pitch": 7.6,
+      "gauge": 13.16,
+      "confirmedHoles": 20
+    },
+    {
+      "lineId": "L11",
+      "pitch": 7.6,
+      "gauge": 13.16,
+      "confirmedHoles": 72
+    },
+    {
+      "lineId": "L12",
+      "pitch": 7.6,
+      "gauge": 13.16,
+      "confirmedHoles": 72
+    },
+    {
+      "lineId": "L13",
+      "pitch": 7.6,
+      "gauge": 13.16,
+      "confirmedHoles": 19
+    }
+  ],
+  "confirmedMissing": [
+    {
+      "line": "L02",
+      "ord": 24,
+      "x": 570,
+      "y": 280
+    },
+    {
+      "line": "L07",
+      "ord": 32,
+      "x": 90,
+      "y": 224
+    }
+  ],
+  "pendingCount": 36,
+  "unreadableRegions": [
+    {
+      "id": "L05-U1",
+      "lineId": "L05",
+      "s0": 214,
+      "s1": 290,
+      "reason": "条带跨深中位灰度低于门限或覆盖不足（遮挡/出界）",
+      "polygon": [
+        [
+          527,
+          294
+        ],
+        [
+          517,
+          294
+        ],
+        [
+          517,
+          370
+        ],
+        [
+          527,
+          370
+        ]
+      ],
+      "bbox": [
+        517,
+        294,
+        527,
+        370
+      ],
+      "lineLabel": "整版共缝纵向线 x≈522"
+    }
+  ],
+  "ambiguous": [
+    {
+      "patchId": 190,
+      "centroid": [
+        306,
+        280
+      ],
+      "evidence": [
+        {
+          "lineId": "L02",
+          "ord": 57,
+          "s": 0,
+          "d2": 0,
+          "votes": 2
+        },
+        {
+          "lineId": "L06",
+          "ord": 25,
+          "s": 200.818,
+          "d2": 0.669124,
+          "votes": 2
+        }
+      ]
+    },
+    {
+      "patchId": 191,
+      "centroid": [
+        522,
+        280
+      ],
+      "evidence": [
+        {
+          "lineId": "L02",
+          "ord": 30,
+          "s": -216,
+          "d2": 0,
+          "votes": 2
+        },
+        {
+          "lineId": "L05",
+          "ord": 24,
+          "s": 199.9,
+          "d2": 0.01,
+          "votes": 2
+        }
+      ]
+    }
+  ],
+  "overlaps": 7
+}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {demo} from '../domain/demo.js';
 import {analyze} from '../domain/engine.js';
 import {report} from '../domain/report.js';
+import {runSheetChecks} from './sheet-check.js';
 const asset=demo(), out=analyze(asset);
 const checks={
   source(){assert.throws(()=>analyze({...asset,gray:[]}),/长度/);},
@@ -14,7 +15,8 @@ const checks={
   pitch(){assert.ok(out.readings.every(r=>Math.abs(r.pitch-8)<.15));},
   missing(){assert.ok(out.readings[2].gaps.some(gap=>gap.ok&&gap.step===2));},
   uncertain(){const r=analyze({...asset,settings:{...asset.settings,minPitch:10,maxPitch:12}});assert.ok(r.readings.every(v=>v.gauge===null));},
-  export(){assert.equal(report(out).unit,'holes/20mm');assert.ok(Math.abs(report(out).edges[0].gauge-12.5)<.1);}
+  export(){assert.equal(report(out).unit,'holes/20mm');assert.ok(Math.abs(report(out).edges[0].gauge-12.5)<.1);},
+  sheet(){runSheetChecks();}
 };
 
 const selected=process.argv[2];
