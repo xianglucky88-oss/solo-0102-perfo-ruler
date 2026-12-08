@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {demo} from '../domain/demo.js';
 import {analyze} from '../domain/engine.js';
 import {report} from '../domain/report.js';
+import {runCalibrationChecks} from './calibration-check.js';
 const asset=demo(), out=analyze(asset);
 const checks={
   source(){assert.throws(()=>analyze({...asset,gray:[]}),/长度/);},
@@ -18,7 +19,12 @@ const checks={
 };
 
 const selected=process.argv[2];
-if(selected&&!Object.hasOwn(checks,selected))throw new Error(`未知检查 ${selected}`);
-for(const [name,check] of Object.entries(checks)){
-  if(!selected||name===selected){check();console.log(`OK ${name}`);}
+if(selected==='calibration'){
+  await runCalibrationChecks();
+} else {
+  if(selected&&!Object.hasOwn(checks,selected))throw new Error(`未知检查 ${selected}`);
+  for(const [name,check] of Object.entries(checks)){
+    if(!selected||name===selected){await check();console.log(`OK ${name}`);}
+  }
+  if(!selected) await runCalibrationChecks();
 }

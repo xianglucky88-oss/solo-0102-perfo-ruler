@@ -30,5 +30,6 @@
 | 缺齿诊断 | `npm run check -- missing` | 底边存在一个跨两齿且与节距吻合的间隔。 |
 | 未证实节距 | `npm run check -- uncertain` | 不适用的节距范围无法给出有效齿距。 |
 | 量测记录交付 | `npm run check -- export` | 报告使用每 20 毫米孔数，上边约为 12.5。 |
+| 多标定双尺证据 | `npm run check -- calibration` | 枚举候选尺标与编号刻痕；覆盖唯一单值、双标定数量范围、遮挡片段、无标定冲突、容差窗同号去重和旧单尺等比读数。 |
 
-`npm run check` 会执行表中所有检查。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。
+`npm run check` 会执行表中所有检查；不带选择参数时也会执行标定证据检查。标定工单 CLI 为 `npm run calibrate -- <work-order.json> [output-dir]`，规则见 [CALIBRATION.md](CALIBRATION.md)。样例覆盖当前交付的生产入口，全面的设备、平台和性能测试仍待展开。

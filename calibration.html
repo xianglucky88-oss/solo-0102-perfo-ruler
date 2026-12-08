@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多标定齿边证据 · 齿缘标尺</title><link rel="stylesheet" href="/style.css"></head>
+ <body><header><h1>多标定双尺齿边</h1><p>枚举共用原点横纵尺与编号校核刻痕支持的全部非退化标定，逐条回读斜齿边；歧义、遮挡和无标定均显式报告。<a href="/index.html">返回旧版四边测量</a></p></header>
+ <main>
+ <div class="layout">
+  <section><h2>原图与证据叠加</h2><canvas id="calScan" aria-label="原始扫描、候选尺标、标定读线和实孔"></canvas><p id="calDecision" role="status"></p></section>
+  <section class="surface"><h2>决策与各标定读数</h2><div id="calSummary" class="data"></div><div id="calTable" class="data"></div><div id="calDownloads"></div></section>
+ </div>
+ <section><h2>工单 JSON</h2><div class="controls" id="calSamples"></div><label>导入文件 <input id="calUpload" type="file" accept=".json,application/json"></label><label for="calSource">工单内容</label><textarea id="calSource" spellcheck="false" rows="10"></textarea><button id="calApply">分析工单</button><p id="calStatus" role="status"></p></section>
+ <section><h2>缺失证据与冲突</h2><div id="calEvidence" class="data"></div></section>
+ </main>
+ <script type="module" src="/ui/calibration-start.js"></script></body></html>

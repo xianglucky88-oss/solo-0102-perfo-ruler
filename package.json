@@ -1,1 +1,1 @@
-{"private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node tools/build.js","start":"node server/start.js","check":"node tools/workflow.js"}}
+{"private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node tools/build.js","start":"node server/start.js","check":"node tools/workflow.js","check:calibration":"node tools/calibration-check.js","calibrate":"node tools/calibrate.js","demo:calibration":"node tools/calibration-demo.js"}}
