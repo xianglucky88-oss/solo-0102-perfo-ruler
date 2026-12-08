@@ -47,6 +47,30 @@
     {
       "workflow_id": "export",
       "command": "npm run check -- export"
+    },
+    {
+      "workflow_id": "order",
+      "command": "npm run check -- order"
+    },
+    {
+      "workflow_id": "orderWindows",
+      "command": "npm run check -- orderWindows"
+    },
+    {
+      "workflow_id": "orderDepth",
+      "command": "npm run check -- orderDepth"
+    },
+    {
+      "workflow_id": "orderAmbiguous",
+      "command": "npm run check -- orderAmbiguous"
+    },
+    {
+      "workflow_id": "orderUnproven",
+      "command": "npm run check -- orderUnproven"
+    },
+    {
+      "workflow_id": "orderReverse",
+      "command": "npm run check -- orderReverse"
     }
   ]
 }

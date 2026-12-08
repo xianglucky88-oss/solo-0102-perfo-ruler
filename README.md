@@ -27,4 +27,6 @@ Docker 构建需要本地已有 `node:22-bookworm` 镜像或能从镜像仓库�
 
 `version` 为 1。`width`、`height` 与 `gray` 定义单通道扫描。`corners` 按左上、右上、右下、左下传入四点。`scale` 给出 `from`、`to` 与实际毫米，`settings` 控制采样条带、孔宽和节距范围。
 
+可选的 `order` 描述冲齿工单：边向 `edge`、两排孔深 `depths`、浅到深与深到浅的候选档 `shallowToDeep`/`deepToShallow`、闭区间沿边容差 `tolerance`、孔窗 `windows` 与不可读区 `unreadable`。带工单的素材会额外交付交替齿序读数：可核实的间距与重复周期、漏冲与待复核齿位、两段核孔窗间被遮齿位数的可达范围；多解时附分歧实孔与空位的原图位置，无实孔支持时附缺证位置。「载入工单示例」可查看带工单的样例。
+
 业务规则与可重跑的样例检查见 [PROJECT_SPEC.md](PROJECT_SPEC.md)。
